@@ -1,6 +1,16 @@
 "use client";
 
-import Link from "next/link";
+import {
+  Alert,
+  Box,
+  Button,
+  Link,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type SubmitEvent } from "react";
 
@@ -63,101 +73,84 @@ export default function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-8">
-      <section className="w-full max-w-sm rounded-lg bg-white p-8 shadow-sm">
-        <h1 className="mb-6 text-2xl font-semibold text-gray-900">
+    <Box
+      component="main"
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        bgcolor: "grey.50",
+        px: 2,
+        py: 4,
+      }}
+    >
+      <Paper
+        component="section"
+        elevation={1}
+        sx={{ width: "100%", maxWidth: 384, p: 4 }}
+      >
+        <Typography component="h1" variant="h5" sx={{ mb: 3 }}>
           {isLogin ? "Login" : "Sign up"}
-        </h1>
-        <form className="space-y-4" onSubmit={handleSubmit}>
-          {!isLogin && (
-            <>
-              <div>
-                <label
-                  className="mb-1 block text-sm font-medium text-gray-700"
-                  htmlFor="firstName"
-                >
-                  First name
-                </label>
-                <input
+        </Typography>
+        <Box component="form" onSubmit={handleSubmit}>
+          <Stack spacing={2}>
+            {!isLogin && (
+              <>
+                <TextField
                   autoComplete="given-name"
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                  fullWidth
                   id="firstName"
+                  label="First name"
                   name="firstName"
                   required
                 />
-              </div>
-              <div>
-                <label
-                  className="mb-1 block text-sm font-medium text-gray-700"
-                  htmlFor="lastName"
-                >
-                  Last name
-                </label>
-                <input
+                <TextField
                   autoComplete="family-name"
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                  fullWidth
                   id="lastName"
+                  label="Last name"
                   name="lastName"
                   required
                 />
-              </div>
-            </>
-          )}
-          <div>
-            <label
-              className="mb-1 block text-sm font-medium text-gray-700"
-              htmlFor="email"
-            >
-              Email
-            </label>
-            <input
+              </>
+            )}
+            <TextField
               autoComplete="email"
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              fullWidth
               id="email"
+              label="Email"
               name="email"
               required
               type="email"
             />
-          </div>
-          <div>
-            <label
-              className="mb-1 block text-sm font-medium text-gray-700"
-              htmlFor="password"
-            >
-              Password
-            </label>
-            <input
+            <TextField
               autoComplete={isLogin ? "current-password" : "new-password"}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              fullWidth
               id="password"
+              label="Password"
               name="password"
               required
               type="password"
             />
-          </div>
-          {error && (
-            <p className="text-sm text-red-700" role="alert">
-              {error}
-            </p>
-          )}
-          <button
-            className="w-full rounded-md bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-            disabled={isSubmitting}
-            type="submit"
-          >
-            {isSubmitting ? "Submitting…" : "Submit"}
-          </button>
-        </form>
-        <p className="mt-5 text-sm text-gray-600">
+            {error && <Alert severity="error">{error}</Alert>}
+            <Button
+              disabled={isSubmitting}
+              fullWidth
+              type="submit"
+              variant="contained"
+            >
+              {isSubmitting ? "Submitting…" : "Submit"}
+            </Button>
+          </Stack>
+        </Box>
+        <Typography color="text.secondary" variant="body2" sx={{ mt: 2.5 }}>
           {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
-          <Link
-            className="font-medium text-blue-700 underline hover:text-blue-800"
-            href={isLogin ? "/signup" : "/login"}
-          >
+          <Link component={NextLink} href={isLogin ? "/signup" : "/login"}>
             {isLogin ? "Sign up" : "Login"}
           </Link>
-        </p>
-      </section>
-    </main>
+        </Typography>
+      </Paper>
+    </Box>
   );
 }
