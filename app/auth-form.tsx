@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Alert,
   Box,
   Button,
   Link,
@@ -10,6 +9,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { apiPost } from "./api";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type SubmitEvent } from "react";
@@ -22,7 +22,6 @@ export default function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const isSubmittingRef = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
   const isLogin = mode === "login";
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -34,7 +33,6 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
     isSubmittingRef.current = true;
     setIsSubmitting(true);
-    setError("");
 
     const formData = new FormData(event.currentTarget);
     const payload: Record<string, string> = {
@@ -48,24 +46,10 @@ export default function AuthForm({ mode }: AuthFormProps) {
     }
 
     try {
-      const response = await fetch(
-        `http://localhost:3000/auth/${mode === "login" ? "login" : "signup"}`,
-        {
-          method: "POST",
-          credentials: "include",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        },
-      );
-
-      if (!response.ok) {
-        setError("Unable to submit. Check your details and try again.");
-        return;
-      }
-
+      await apiPost(`/auth/${isLogin ? "login" : "signup"}`, payload);
       router.push(isLogin ? "/" : "/login");
     } catch {
-      setError("Unable to connect to the server. Please try again.");
+      // apiFetch already shows the error notification
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
@@ -133,7 +117,6 @@ export default function AuthForm({ mode }: AuthFormProps) {
               required
               type="password"
             />
-            {error && <Alert severity="error">{error}</Alert>}
             <Button
               disabled={isSubmitting}
               fullWidth
